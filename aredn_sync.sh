@@ -6,11 +6,17 @@ set -Eeuo pipefail
 # ================================
 
 # --- Variables techs should edit ---
+# or put overrides in aredn_sync_config.sh file
 ROOT="<path to root folder>/aredn"                 # main repo root
 AFS="$ROOT/afs"                                    # site files live under here
 LOG="$HOME/.local/logs/aredn.log"                  # log path
 UPSTREAM="downloads.arednmesh.org::aredn_firmware" # rsync source
 NEW_URL="http://n2drc-<server_region>.local.mesh/" # local mesh URL to inject
+
+EXE_DIR=`dirname $0`
+if [ -e $EXE_DIR/aredn_sync_config.sh ]; then
+  . $EXE_DIR/aredn_sync_config.sh 2>&1
+fi
 
 # --- Derived paths (do not edit) ---
 CONFIG_JS="$AFS/www/config.js"

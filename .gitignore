@@ -15,3 +15,6 @@ __pycache__/
 
 # Docker-related (if volumes or tmp files ever appear)
 docker/*.tmp
+
+# local configuration file
+aredn_sync_config.sh
