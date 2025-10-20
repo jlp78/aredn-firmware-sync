@@ -1,0 +1,9 @@
+# local environment overrides of default values go here
+# also include dereived variables here!
+
+ROOT="/home/me/websites/aredn/downloads.arednmesh.org"
+NEW_URL="http://N0CALL-fileserver.local.mesh/downloads.aredn.mesh"
+RSYNC_ARGS="--delete --size-only --perms --times"
+
+# derived variables
+AFS="$ROOT/afs"

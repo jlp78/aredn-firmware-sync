@@ -65,6 +65,10 @@ NEW_URL="http://n2drc-ls1.local.mesh/"             # mesh URL to inject
 RSYNC_ARGS="--delete --size-only --perms"          # special sync arguments
 ```
 
+OR
+
+Make these changes in `aredn_sync_config.sh`, they will override the settings in the script itself.  Note that this file is NOT under version control, an example file `aredn_sync_config.sh-example` is included for reference.
+
 Replace any `<paths>` with the correct path (e.g. '$HOME/docker/fileserver/files/aredn').
 
 You may want to consider changing the rsync args, including removing `--delete` or `--size-only`or adding `--checksum` or `--times`.  See the man page for rsync(1) for why you might want to use alternative arguments.

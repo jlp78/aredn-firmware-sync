@@ -14,18 +14,20 @@ UPSTREAM="downloads.arednmesh.org::aredn_firmware" # rsync source
 NEW_URL="http://n2drc-<server_region>.local.mesh/" # local mesh URL to inject
 RSYNC_ARGS="--delete --size-only --perms"          # special sync arguments
 
+# --- Logging helper ---
+mkdir -p "$(dirname "$LOG")"
+log() { printf '%s %s\n' "$(date '+%F %T')" "$*" | tee -a "$LOG"; }
+
+# --- Override config vars above for local env ---
 EXE_DIR=`dirname $0`
 if [ -e $EXE_DIR/aredn_sync_config.sh ]; then
   . $EXE_DIR/aredn_sync_config.sh 2>&1
+  log "overriding config variables from $EXE_DIR/aredn_sync_config.sh"
 fi
 
 # --- Derived paths (do not edit) ---
 CONFIG_JS="$AFS/www/config.js"
 COLLECT_PY="$AFS/misc/collect.py"
-
-# --- Logging helper ---
-mkdir -p "$(dirname "$LOG")"
-log() { printf '%s %s\n' "$(date '+%F %T')" "$*" | tee -a "$LOG"; }
 
 # ================================
 # Main Script
