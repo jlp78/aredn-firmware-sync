@@ -44,7 +44,7 @@ if [[ -f "$CONFIG_JS" ]]; then
 
   cp -a "$CONFIG_JS" "${CONFIG_JS}.bak.$(date +%F-%H%M%S)"
   LC_ALL=C sed -i -E \
-    's~(^[[:space:]]*image_url:[[:space:]]*")[^"]*(".*)~\1'"$NEW_URL"'\2~' \
+    's~\(^[[:space:]]*image_url:[[:space:]]*"\)[^"]*\(".*\)~\1'"$NEW_URL"'\2~' \
     "$CONFIG_JS"
 
   log "CONFIG_JS after patch:"
