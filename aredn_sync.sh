@@ -6,11 +6,11 @@ set -Eeuo pipefail
 # ================================
 
 # --- Variables techs should edit ---
-ROOT="<path to root folder>/aredn"   # main repo root
+ROOT="<path to root folder>/aredn"                 # main repo root
 AFS="$ROOT/afs"                                    # site files live under here
 LOG="$HOME/.local/logs/aredn.log"                  # log path
 UPSTREAM="downloads.arednmesh.org::aredn_firmware" # rsync source
-NEW_URL="http://n2drc-<server_region>.local.mesh/"             # local mesh URL to inject
+NEW_URL="http://n2drc-<server_region>.local.mesh/" # local mesh URL to inject
 
 # --- Derived paths (do not edit) ---
 CONFIG_JS="$AFS/www/config.js"
@@ -48,7 +48,7 @@ else
 fi
 
 # 3) Backup config.js before collect.py
-# One the team at AREDNmesh fix the bug, this step will no longer be needed.
+# Once the team at AREDNmesh fix the bug, this step will no longer be needed.
 COLLECT_BACKUP="${CONFIG_JS}.collect_backup.$(date +%F-%H%M%S)"
 if [[ -f "$CONFIG_JS" ]]; then
   log "Creating backup of config.js before collect.py: $COLLECT_BACKUP"
@@ -77,7 +77,7 @@ else
 fi
 
 # 5) Restore config.js from backup
-# One the team at AREDNmesh fix the bug, this step will no longer be needed.
+# Once the team at AREDNmesh fix the bug, this step will no longer be needed.
 if [[ -f "$COLLECT_BACKUP" ]]; then
   log "Restoring config.js from backup: $COLLECT_BACKUP"
   cp -a "$COLLECT_BACKUP" "$CONFIG_JS"
