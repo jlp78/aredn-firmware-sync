@@ -62,12 +62,16 @@ if [[ -f "$CONFIG_JS" ]]; then
 fi
 
 # 4) run collect.py
-if [ -x "$AFS/misc/collect.py" ]; then
+if [ -e "$AFS/misc/collect.py" ]; then
   (
     cd "$ROOT" || { log "ERROR: ROOT dir not found: $ROOT"; exit 1; }
-    # make sure it’s executable (first-run safety)
-    chmod +x "$AFS/misc/collect.py" 2>/dev/null || true
+
+    if [ ! -x "$AFS/misc/collect.py" ]; then
+      # make sure it’s executable (first-run safety)
+      chmod +x "$AFS/misc/collect.py" 2>/dev/null || true
+    fi
     log "collect: cwd=$ROOT  using $(head -1 ./afs/misc/collect.py)"
+
     # suppress noisy SyntaxWarning; write all output to the log
     PYTHONWARNINGS=ignore::SyntaxWarning \
     ./afs/misc/collect.py . ./afs/www/ >>"$LOG" 2>&1
