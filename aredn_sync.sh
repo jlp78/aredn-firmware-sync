@@ -12,6 +12,7 @@ AFS="$ROOT/afs"                                    # site files live under here
 LOG="$HOME/.local/logs/aredn.log"                  # log path
 UPSTREAM="downloads.arednmesh.org::aredn_firmware" # rsync source
 NEW_URL="http://n2drc-<server_region>.local.mesh/" # local mesh URL to inject
+RSYNC_ARGS="--delete --size-only --perms"          # special sync arguments
 
 EXE_DIR=`dirname $0`
 if [ -e $EXE_DIR/aredn_sync_config.sh ]; then
@@ -34,7 +35,7 @@ log "=== run start ==="
 
 # 1) Sync firmware
 log "rsync from $UPSTREAM to $ROOT/"
-rsync -rv --delete --size-only "$UPSTREAM" "$ROOT/" >>"$LOG" 2>&1
+rsync -rv $RSYNC_ARGS "$UPSTREAM" "$ROOT/" >>"$LOG" 2>&1
 log "rsync complete."
 
 # 2) Patch config.js

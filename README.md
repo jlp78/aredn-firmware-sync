@@ -57,14 +57,17 @@ Done ✅ — your mirror will now stay up to date automatically. Replace `<user>
 At the top of `aredn_sync.sh`, adjust these for your environment:
 
 ```bash
-ROOT="$HOME/<path to root folder>/aredn"  # mirror root
-AFS="$ROOT/afs"                                   # firmware site files
-LOG="$HOME/.local/logs/aredn.log"                 # log path
+ROOT="$HOME/<path to root folder>/aredn"           # mirror root
+AFS="$ROOT/afs"                                    # firmware site files
+LOG="$HOME/.local/logs/aredn.log"                  # log path
 UPSTREAM="downloads.arednmesh.org::aredn_firmware" # rsync source
-NEW_URL="http://n2drc-ls1.local.mesh/"           # mesh URL to inject
+NEW_URL="http://n2drc-ls1.local.mesh/"             # mesh URL to inject
+RSYNC_ARGS="--delete --size-only --perms"          # special sync arguments
 ```
 
 Replace any `<paths>` with the correct path (e.g. '$HOME/docker/fileserver/files/aredn').
+
+You may want to consider changing the rsync args, including removing `--delete` or `--size-only`or adding `--checksum` or `--times`.  See the man page for rsync(1) for why you might want to use alternative arguments.
 
 ---
 
